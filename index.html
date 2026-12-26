@@ -27,7 +27,7 @@
       padding: 14px;
     }
     .container {
-      max-width: 1000px;
+      max-width: 980px;
       margin: 0 auto;
     }
     header {
@@ -50,24 +50,60 @@
     }
     .controls {
       background: var(--card);
-      padding: 14px;
+      padding: 16px;
       border-radius: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
       gap: 10px;
     }
-    .search-box {
+    @media (max-width: 680px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .dropdown-box, .search-box {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.98rem;
+      background: #fff;
       outline: none;
     }
-    .search-box:focus {
+    .dropdown-box:focus, .search-box:focus {
       border-color: var(--primary);
+    }
+    .reset-btn {
+      align-self: flex-end;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .reset-btn:hover {
+      background: #cbd5e1;
     }
     .filter-row {
       display: flex;
@@ -80,7 +116,7 @@
       color: var(--text);
       padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -95,6 +131,9 @@
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
+    .grid.single-view {
+      grid-template-columns: 1fr;
+    }
     .card {
       background: var(--card);
       border-radius: 12px;
@@ -105,6 +144,10 @@
       flex-direction: column;
       gap: 8px;
     }
+    .grid.single-view .card {
+      padding: 22px;
+      border-top-width: 5px;
+    }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -112,23 +155,29 @@
       gap: 8px;
     }
     .med-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--primary-dark);
       margin: 0;
+    }
+    .grid.single-view .med-title {
+      font-size: 1.32rem;
     }
     .badge {
       background: var(--badge-bg);
       color: var(--badge-text);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 12px;
       white-space: nowrap;
     }
     .info-row {
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .grid.single-view .info-row {
+      font-size: 1.05rem;
     }
     .info-row strong {
       color: #0f172a;
@@ -136,10 +185,10 @@
     .warning-box {
       background: var(--warn-bg);
       color: var(--warn-text);
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      line-height: 1.48;
       margin-top: auto;
     }
     .disclaimer {
@@ -177,7 +226,20 @@
     </header>
 
     <div class="controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="ওষুধের নাম বা রোগের লক্ষণ লিখুন (যেমন: জ্বর, ডায়রিয়া, গ্যাস্ট্রিক, কৃমি, চুলকানি)..." />
+      <div class="input-row">
+        <div class="field-group">
+          <label for="medSelect">ড্রপডাউন থেকে ওষুধ নির্বাচন করুন</label>
+          <select id="medSelect" class="dropdown-box">
+            <option value="all">— সব ওষুধ দেখুন (২২টি) —</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="searchInput">অথবা নাম/লক্ষণ লিখে খুঁজুন</label>
+          <input type="text" id="searchInput" class="search-box" placeholder="যেমন: জ্বর, ডায়রিয়া, গ্যাস্ট্রিক, কৃমি..." />
+        </div>
+        <button class="reset-btn" id="resetBtn" type="button">রিসেট</button>
+      </div>
+
       <div class="filter-row">
         <button class="filter-btn active" data-cat="all">সব ওষুধ (২২)</button>
         <button class="filter-btn" data-cat="ট্যাবলেট">ট্যাবলেট (১৩)</button>
@@ -425,17 +487,36 @@
     let activeCat = "all";
     const grid = document.getElementById("medGrid");
     const searchInput = document.getElementById("searchInput");
+    const medSelect = document.getElementById("medSelect");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // Populate dropdown
+    medicines.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = String(m.id);
+      opt.textContent = `${m.id}. ${m.name}`;
+      medSelect.appendChild(opt);
+    });
 
     function render() {
+      const selectedId = medSelect.value;
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = medicines.filter(m => {
-        const matchCat = activeCat === "all" || m.cat === activeCat;
-        const matchText = !q ||
-          m.name.toLowerCase().includes(q) ||
-          m.use.toLowerCase().includes(q) ||
-          m.keywords.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
+
+      let filtered = medicines;
+      if (selectedId !== "all") {
+        filtered = medicines.filter(m => String(m.id) === selectedId);
+        grid.classList.add("single-view");
+      } else {
+        grid.classList.remove("single-view");
+        filtered = medicines.filter(m => {
+          const matchCat = activeCat === "all" || m.cat === activeCat;
+          const matchText = !q ||
+            m.name.toLowerCase().includes(q) ||
+            m.use.toLowerCase().includes(q) ||
+            m.keywords.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
+      }
 
       if (!filtered.length) {
         grid.innerHTML = `<div class="empty">কোনো ওষুধ পাওয়া যায়নি। অন্য নাম বা লক্ষণ লিখে খুঁজুন।</div>`;
@@ -456,8 +537,26 @@
       `).join("");
     }
 
+    medSelect.addEventListener("change", () => {
+      if (medSelect.value !== "all") {
+        searchInput.value = "";
+        activeCat = "all";
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        document.querySelector('.filter-btn[data-cat="all"]').classList.add("active");
+      }
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      if (medSelect.value !== "all") {
+        medSelect.value = "all";
+      }
+      render();
+    });
+
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        medSelect.value = "all";
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeCat = btn.dataset.cat;
@@ -465,7 +564,15 @@
       });
     });
 
-    searchInput.addEventListener("input", render);
+    resetBtn.addEventListener("click", () => {
+      medSelect.value = "all";
+      searchInput.value = "";
+      activeCat = "all";
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      document.querySelector('.filter-btn[data-cat="all"]').classList.add("active");
+      render();
+    });
+
     render();
   </script>
 </body>
