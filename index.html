@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কমিউনিটি ক্লিনিক ঔষধ ব্যবহার নির্দেশিকা</title>
+  <title>কমিউনিটি ক্লিনিক মেডিসিন নির্দেশিকা</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -14,24 +14,17 @@
       --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
-      --badge-bg: #ccfbf1;
-      --badge-text: #0f766e;
-      --danger-bg: #fef2f2;
-      --danger-text: #991b1b;
-      --warn-bg: #fffbeb;
-      --warn-text: #92400e;
-      --note-bg: #f0f9ff;
-      --note-text: #075985;
+      --accent: #e6f4f1;
     }
     * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 14px;
+      padding: 16px;
     }
     .container {
-      max-width: 980px;
+      max-width: 820px;
       margin: 0 auto;
     }
     header {
@@ -43,200 +36,218 @@
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.2);
       margin-bottom: 16px;
     }
-    header h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.55rem;
-    }
-    header p {
-      margin: 0;
-      font-size: 0.98rem;
+    .gov-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
       opacity: 0.95;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
-    .controls {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .gov-subtitle span {
+      font-size: 0.85rem;
+      opacity: 0.9;
     }
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-    }
-    @media (max-width: 680px) {
-      .input-row { grid-template-columns: 1fr; }
-    }
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field-group label {
-      font-size: 0.88rem;
+    header h1 { margin: 6px 0 10px 0; font-size: 1.55rem; }
+    .clinic-name-input {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px dashed rgba(255, 255, 255, 0.8);
+      color: #fff;
+      font-size: 1.12rem;
       font-weight: 600;
-      color: var(--primary-dark);
-    }
-    .dropdown-box, .search-box {
+      text-align: center;
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.98rem;
-      background: #fff;
+      max-width: 520px;
+      padding: 7px 12px;
+      border-radius: 8px;
       outline: none;
     }
-    .dropdown-box:focus, .search-box:focus {
-      border-color: var(--primary);
+    .clinic-name-input::placeholder { color: rgba(255, 255, 255, 0.75); }
+    .clinic-name-input:focus {
+      background: rgba(255, 255, 255, 0.26);
+      border-style: solid;
     }
-    .reset-btn {
-      align-self: flex-end;
-      padding: 10px 16px;
-      border: none;
+    .edit-hint {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      background: #e2e8f0;
-      color: #0f172a;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
     }
-    .reset-btn:hover { background: #cbd5e1; }
-    .filter-row {
+    .search-bar:focus { border-color: var(--primary); }
+
+    .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 12px;
     }
     .filter-btn {
-      border: 1px solid var(--border);
-      background: #fff;
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
       color: var(--text);
-      padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .filter-btn.active, .filter-btn:hover {
+    .filter-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border-top: 5px solid var(--primary);
+
+    .btn-row {
       display: flex;
-      flex-direction: column;
+      justify-content: flex-end;
       gap: 10px;
+      margin-bottom: 10px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 10px;
-    }
-    .med-title {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin: 0;
-    }
-    .med-subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-    .section {
-      font-size: 0.96rem;
-      line-height: 1.6;
-      white-space: pre-line;
-    }
-    .section strong {
-      color: #0f172a;
-      display: inline-block;
-      margin-bottom: 2px;
-    }
-    .box {
-      padding: 10px 12px;
+    .btn-print {
+      background: #334155;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
       border-radius: 8px;
       font-size: 0.92rem;
-      line-height: 1.55;
-      white-space: pre-line;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .box-danger { background: var(--danger-bg); color: var(--danger-text); }
-    .box-warn { background: var(--warn-bg); color: var(--warn-text); }
-    .box-note { background: var(--note-bg); color: var(--note-text); }
-    .empty {
-      text-align: center;
-      padding: 32px;
-      color: var(--muted);
-      font-size: 1.05rem;
-      background: var(--card);
+    .btn-print:hover { background: #1e293b; }
+
+    .med-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .med-item {
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--primary);
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+    }
+    .med-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .med-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .med-badge {
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 12px;
+      border: 1px solid #99f6e4;
     }
+    .med-desc {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      margin: 4px 0;
+    }
+    .med-note {
+      font-size: 0.86rem;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
     footer {
       text-align: center;
-      margin-top: 20px;
-      padding: 12px;
-      font-size: 0.96rem;
+      margin-top: 18px;
+      font-size: 0.95rem;
       font-weight: 600;
       color: #334155;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .search-bar, .filter-tabs, .btn-row, .edit-hint { display: none !important; }
+      header {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #000;
+        box-shadow: none;
+        padding: 12px;
+      }
+      .clinic-name-input {
+        background: transparent !important;
+        border: none !important;
+        color: #000 !important;
+        font-size: 1.25rem;
+      }
+      .med-item {
+        break-inside: avoid;
+        background: #fff !important;
+        border: 1px solid #94a3b8;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>কমিউনিটি ক্লিনিক ঔষধ ব্যবহার নির্দেশিকা</h1>
-      <p>ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা (২২ প্রকার সরকারি ঔষধ)</p>
+      <div class="gov-subtitle">
+        কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট<br>
+        <span>স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়</span>
+      </div>
+      <h1>কমিউনিটি ক্লিনিক মেডিসিন নির্দেশিকা</h1>
+      <input
+        type="text"
+        id="clinicNameInput"
+        class="clinic-name-input"
+        value="ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা"
+        placeholder="আপনার ক্লিনিকের নাম লিখুন..."
+      />
+      <div class="edit-hint">(আপনার ক্লিনিকের নাম বসাতে উপরের নামের ওপর ক্লিক করে এডিট করুন)</div>
     </header>
 
-    <div class="controls">
-      <div class="input-row">
-        <div class="field-group">
-          <label for="medSelect">ড্রপডাউন থেকে ঔষধ নির্বাচন করুন</label>
-          <select id="medSelect" class="dropdown-box">
-            <option value="all">— সব ঔষধ দেখুন (২২টি) —</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="searchInput">অথবা নাম/উপসর্গ লিখে খুঁজুন</label>
-          <input type="text" id="searchInput" class="search-box" placeholder="যেমন: জ্বর, ডায়রিয়া, গ্যাস্ট্রিক, কৃমি, চুলকানি..." />
-        </div>
-        <button class="reset-btn" id="resetBtn" type="button">রিসেট</button>
+    <div class="card">
+      <input type="text" id="searchInput" class="search-bar" placeholder="ওষুধের নাম বা রোগের নাম লিখে খুঁজুন (যেমন: প্যারাসিটামল, জ্বর, MMS, ORS)..." oninput="renderMeds()" />
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" onclick="setCategory('all', this)">সব ওষুধ</button>
+        <button class="filter-btn" onclick="setCategory('জ্বর ও ব্যথা', this)">জ্বর ও ব্যথা</button>
+        <button class="filter-btn" onclick="setCategory('পেট ও ডায়রিয়া', this)">পেট ও ডায়রিয়া</button>
+        <button class="filter-btn" onclick="setCategory('সর্দি ও শ্বাসকষ্ট', this)">সর্দি ও শ্বাসকষ্ট</button>
+        <button class="filter-btn" onclick="setCategory('মা ও শিশু পুষ্টি', this)">মা ও শিশু পুষ্টি</button>
+        <button class="filter-btn" onclick="setCategory('চর্ম ও সাধারণ', this)">চর্ম ও সাধারণ</button>
       </div>
 
-      <div class="filter-row">
-        <button class="filter-btn active" data-cat="all">সব ঔষধ (২২)</button>
-        <button class="filter-btn" data-cat="ট্যাবলেট">ট্যাবলেট (১৩)</button>
-        <button class="filter-btn" data-cat="সিরাপ/সাসপেনশন">সিরাপ ও সাসপেনশন (৩)</button>
-        <button class="filter-btn" data-cat="বাহ্যিক/ড্রপ">মলম, সল্যুশন ও ড্রপ (৫)</button>
-        <button class="filter-btn" data-cat="অন্যান্য">ওআরএস (১)</button>
+      <div class="btn-row">
+        <button class="btn-print" onclick="window.print()">নির্দেশিকা প্রিন্ট করুন</button>
       </div>
+
+      <div class="med-list" id="medList"></div>
     </div>
-
-    <div class="grid" id="medGrid"></div>
 
     <footer>
       প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
@@ -244,386 +255,127 @@
   </div>
 
   <script>
+    const CLINIC_NAME_KEY = "med_guide_clinic_name";
+    const clinicNameInput = document.getElementById("clinicNameInput");
+    const savedClinicName = localStorage.getItem(CLINIC_NAME_KEY);
+    if (savedClinicName) {
+      clinicNameInput.value = savedClinicName;
+    }
+    clinicNameInput.addEventListener("input", () => {
+      localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
+    });
+
     const medicines = [
       {
-        id: 1,
-        name: "এন্টাসিড চুষে খাবার বড়ি",
-        sub: "Antacid Chewable Tablet, 650 mg (অ্যালুমিনিয়াম হাইড্রোক্সাইড ২৫০ মি.গ্রা. ও ম্যাগনেসিয়াম হাইড্রোক্সাইড ৪০০ মি.গ্রা.)",
-        cat: "ট্যাবলেট",
-        keywords: "গ্যাস্ট্রিক বুক জ্বালা অম্ল আলসার ঢেকুর ক্ষুধামন্দা antacid acidity",
-        indications: "(১) পেপটিক আলসার।\n(২) অতিরিক্ত অম্ল নিঃসরণ (হাইপারএসিডিটি)।\n(৩) গলা বুক জ্বালাপোড়া (হার্ট বার্ন)।\n(৪) ক্ষুধামন্দা।\n(৫) টক ঢেকুর উঠা।",
-        dosage: "১-২ টা বড়ি দিনে ৩ থেকে ৪ বার চুষে খাবে (খাওয়ার আধা ঘন্টা পূর্বে অথবা ১ ঘন্টা পরে)।",
-        contra: "(১) পাতলা পায়খানা (২) কোষ্ঠকাঠিন্য।",
-        sideEffects: "(১) ক্ষুধামন্দা (২) পাতলা পায়খানা (৩) কোষ্ঠকাঠিন্য।",
-        precaution: "বিশেষ কোনো সাবধানতার প্রয়োজন নেই। ঔষধের পরিমাণ একটু কম বেশি হলে তেমন অসুবিধা হয় না।",
-        note: "এন্টিবায়োটিকের ক্ষেত্রে যেমন খুব নিয়ম মেনে চলতে হয় এক্ষেত্রে তেমনটি নয়; সমস্যা কমে গেলে এটির ডোজ কমানো যায় বা বন্ধ করে দেওয়া যায়।"
+        name: "প্যারাসিটামল (Paracetamol 500mg ট্যাবলেট / 120mg/5mL সিরাপ)",
+        category: "জ্বর ও ব্যথা",
+        use: "সাধারণ জ্বর, মাথাব্যথা, শরীর ব্যথা ও টিকা পরবর্তী জ্বর।",
+        dose: "প্রাপ্তবয়স্ক: ১টি করে ট্যাবলেট দিনে ৩ বার (প্রয়োজনে)। শিশু: বয়স ও ওজন অনুযায়ী সিরাপ দিনে ৩–৪ বার (কমপক্ষে ৬ ঘণ্টা পরপর)।",
+        note: "ভরা পেটে খাওয়ান। খালি পেটে বা অতিরিক্ত মাত্রায় দেবেন না।"
       },
       {
-        id: 2,
-        name: "অ্যালবেন্ডাজল চুষে খাবার বড়ি",
-        sub: "Albendazole Chewable Tablet, 400 mg",
-        cat: "ট্যাবলেট",
-        keywords: "কৃমি কেঁচো বক্রকৃমি সুতা কৃমি worm albendazole",
-        indications: "(১) কেঁচো কৃমি (রাউন্ড ওয়ার্ম)\n(২) বক্রকৃমি বা হুক ওয়ার্ম\n(৩) সুতা কৃমি বা পিন ওয়ার্ম বা থ্রেড ওয়ার্ম।",
-        dosage: "১ টি ট্যাবলেট ১ বার চুষে খাবে। ভরা পেটে সেব্য।",
-        contra: "(১) গর্ভাবস্থায়।",
-        sideEffects: "(১) বমি বমি ভাব বা বমি হওয়া।\n(২) পাকস্থলীর অস্বাচ্ছন্দ্য ও পেটে ব্যথা।\n(৩) ডায়রিয়া।",
-        precaution: "২ বছরের নিচের শিশুকে অ্যালবেন্ডাজল বড়ি না দিয়ে অ্যালবেন্ডাজল সাসপেনশন দিতে হবে।",
-        note: "(১) প্রতি ৬ মাসে একবার খাওয়া ভাল।\n(২) স্বাস্থ্য বিভাগের (এন এন এস পরিচালিত) কর্মসূচির আওতায় ৬ মাস অন্তর, ২ থেকে ৫ বছর বয়সী শিশুদের ১ টি করে কৃমিনাশক ট্যাবলেট খাওয়ানো হয়। এ ছাড়া (সিডিসি পরিচালিত) কর্মসূচির আওতায় ৬ মাস অন্তর, ৬ থেকে ১২ বছর বয়সী শিশুদের ১ টি করে কৃমিনাশক ট্যাবলেট খাওয়ানো হয়।"
+        name: "ওআরএস (ORS - খাবার স্যালাইন)",
+        category: "পেট ও ডায়রিয়া",
+        use: "পাতলা পায়খানা, বমি ও পানিশূন্যতা প্রতিরোধ।",
+        dose: "১ প্যাকেট আধা লিটার (৫০০ মি.লি.) নিরাপদ পানিতে ভালোভাবে গুলিয়ে প্রতিবার পাতলা পায়খানার পর পান করান।",
+        note: "গুলানো স্যালাইন ১২ ঘণ্টার বেশি রাখা যাবে না; নতুন করে তৈরি করতে হবে।"
       },
       {
-        id: 3,
-        name: "বেনজয়িক ও স্যালিসাইলিক এসিড মলম",
-        sub: "Benzoic & Salicylic Acid Ointment – 1 kg (৬% বেনজয়িক এসিড এবং ৩% স্যালিসাইলিক এসিড)",
-        cat: "বাহ্যিক/ড্রপ",
-        keywords: "দাদ ছত্রাক মলম ফাঙ্গাস benzoic salicylic ointment",
-        indications: "(১) দাদ ও অন্যান্য ছত্রাকের সংক্রমণ।",
-        dosage: "দিনে ২ থেকে ৩ বার আক্রান্ত স্থানে ২ থেকে ৪ সপ্তাহ ব্যবহার করতে হবে। লাগানোর পূর্বে আক্রান্ত স্থান হালকা গরম পানিতে ধুয়ে এবং পরিষ্কার কাপড় দিয়ে মুছে নিতে হবে।",
-        contra: "(১) কাটা জায়গা (২) চোখ (৩) মুখগহ্বর (৪) যোনিপথ।",
-        sideEffects: "(১) ব্যবহারের স্থানে জ্বালাপোড়া।\n(২) প্রদাহ বা ইনফ্লামেশনের কারণে আক্রান্ত স্থান লালচে বর্ণ হওয়া।\n(৩) চুলকানি।",
-        precaution: "যদি নির্দিষ্ট এই ঔষধটিতে এলার্জি বা পার্শ্ব-প্রতিক্রিয়া হয় তাহলে এটি ব্যবহার করা যাবে না।",
-        note: "শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।"
+        name: "জিঙ্ক সালফেট (Zinc Sulphate 20mg ট্যাবলেট / 10mg/5mL সিরাপ)",
+        category: "পেট ও ডায়রিয়া",
+        use: "শিশুর ডায়রিয়ার তীব্রতা কমানো ও পুনরায় ডায়রিয়া প্রতিরোধ।",
+        dose: "৬ মাসের নিচে: ১০ মি.গ্রা. (আধা ট্যাবলেট বা ১ চামচ)। ৬ মাস–৫ বছর: ২০ মি.গ্রা. (১টি ট্যাবলেট বা ২ চামচ)। দিনে ১ বার, টানা ১০–১৪ দিন।",
+        note: "ডায়রিয়া ভালো হয়ে গেলেও ১০–১৪ দিনের কোর্স সম্পন্ন করতে বলুন।"
       },
       {
-        id: 4,
-        name: "বেনজাইল বেনজয়েট এপ্লিকেশন",
-        sub: "Benzyl Benzoate Application (25% W/V) 100 ml",
-        cat: "বাহ্যিক/ড্রপ",
-        keywords: "স্ক্যাবিস খোসপাঁচড়া চুলকানি scabies benzyl benzoate",
-        indications: "(১) স্ক্যাবিস এর কারণে চুলকানি।",
-        dosage: "এটি খাবার ঔষধ নয়, শুধুমাত্র বাহ্যিক ব্যবহারের জন্য। প্রথম দিন ঔষধটি শরীরে লাগানোর পূর্বে ভালো করে গোসল করে শরীর শুকিয়ে নিতে হবে। পরপর ৩ দিন ২ বার করে (সকালে ও রাতে) মুখমন্ডল ব্যতীত সারা গায়ে লাগাতে হবে। চতুর্থ দিনে ভালো করে গোসল করতে হবে। প্রথম এবং চতুর্থ দিনের মধ্যবর্তী দিনগুলোতে গোসল করা যাবে না। বাড়ির আক্রান্ত সবাই একই সাথে ঔষধটি ব্যবহার করবে। চতুর্থ দিনে জামা-কাপড়, চাদর, কাঁথা, মশারি ইত্যাদি সিদ্ধ করে ভালোভাবে ধুয়ে কড়া রোদে শুকিয়ে তারপর ব্যবহার করতে হবে।",
-        contra: "(১) কাটা জায়গা (২) চোখ (৩) মুখমন্ডল (৪) যোনিপথ।",
-        sideEffects: "(১) শরীর জ্বালাপোড়া করতে পারে।\n(২) এলার্জি যেমন, ত্বকে ফুসকুড়ি ও লালচে বর্ণ ধারণ করতে পারে।",
-        precaution: "কোনো ভাবেই মুখে খাওয়া যাবে না।",
-        note: "এটি একটি দুর্গন্ধযুক্ত ঔষধ। ব্যবহারের পর কাপড়-চোপড়, বিছানা-পত্র সবকিছু ভালো করে ধুয়ে কড়া রোদে শুকিয়ে ব্যবহার করতে হবে।"
+        name: "ওমিপ্রাজল / র‍্যানিটিডিন / অ্যান্টাসিড (গ্যাস্ট্রিক)",
+        category: "পেট ও ডায়রিয়া",
+        use: "বুক জ্বালাপোড়া, গ্যাস্ট্রিক ও এসিডিটিজনিত পেটব্যথা।",
+        dose: "ওমিপ্রাজল ২০ মি.গ্রা.: খাওয়ার ৩০ মিনিট আগে দিনে ১ বার (বা চিকিৎসকের পরামর্শে ২ বার)। অ্যান্টাসিড: খাওয়ার পর ১–২টি চিবিয়ে খান।",
+        note: "তীব্র পেটব্যথা বা রক্তবমি হলে দ্রুত উপজেলা স্বাস্থ্য কমপ্লেক্সে রেফার করুন।"
       },
       {
-        id: 5,
-        name: "ক্যালসিয়াম ল্যাকটেট বড়ি",
-        sub: "Calcium Lactate Tablet, 300 mg",
-        cat: "ট্যাবলেট",
-        keywords: "ক্যালসিয়াম গর্ভবতী হাড় ব্যথা কোমর ঘাড় calcium",
-        indications: "(১) গর্ভাবস্থায় (প্রথম তিন মাস ব্যতীত)\n(২) স্তন্যদায়ী মা\n(৩) বাড়ন্ত শিশু\n(৪) বয়সের কারণে মাসিক বন্ধ হওয়ার পর\n(৫) হাঁটু/ কোমর /ঘাড়ে ব্যথা\n(৬) বয়স বেশি হওয়ার কারণে অস্থি বা হাড়ের ক্ষয় জনিত রোগ।",
-        dosage: "★ প্রাপ্ত বয়স্কদের জন্য (বয়স ১২ বছরের বেশি): ১ টি বড়ি দিনে ২ থেকে ৩ বার সেব্য। কমপক্ষে ১ মাস ব্যবহার করতে হবে।\n★ অপ্রাপ্ত বয়স্কদের জন্য (বয়স ১২ বছরের কম): ১ টি বড়ি দিনে ১ বার সেব্য। কমপক্ষে ১ মাস ব্যবহার করতে হবে।",
-        contra: "(১) কোষ্ঠকাঠিন্য।",
-        sideEffects: "(১) খালি পেটে খেলে এসিডিটি বেড়ে যেতে পারে।\n(২) ক্ষুধামন্দা\n(৩) কোষ্ঠকাঠিন্য।",
-        precaution: "বিশেষ কোনো সাবধানতার প্রয়োজন নাই। ওষুধের পরিমাণ একটু কম বেশি হলে তেমন অসুবিধা হয় না।",
-        note: "এটি শরীরের ক্যালসিয়াম বৃদ্ধি করে বলে অস্থি মজবুত হয়।"
+        name: "ক্লোরফেনিরামিন ম্যালিয়েট (Chlorpheniramine 4mg / 2mg/5mL সিরাপ)",
+        category: "সর্দি ও শ্বাসকষ্ট",
+        use: "সাধারণ সর্দি, নাক দিয়ে পানি পড়া, হাঁচি ও এলার্জি।",
+        dose: "প্রাপ্তবয়স্ক: ১টি ট্যাবলেট দিনে ২–৩ বার। শিশু (২ বছরের ওপরে): চিকিৎসক/নির্দেশিকা অনুযায়ী পরিমাণমতো।",
+        note: "IMCI গাইডলাইন অনুযায়ী ২ বছরের কম বয়সী শিশুদের সর্দি-কাশির সিরাপ না দেওয়াই ভালো। এটি খেলে ঘুম ঘুম ভাব হতে পারে।"
       },
       {
-        id: 6,
-        name: "ক্লোরফেনিরামিন ম্যালিয়েট বড়ি",
-        sub: "Chlorpheniramine Maleate Tablet, 4 mg",
-        cat: "ট্যাবলেট",
-        keywords: "চুলকানি সর্দি কাশি অ্যালার্জি বমি allergy cpm itching",
-        indications: "(১) চুলকানি\n(২) সাধারণ সর্দি কাশি\n(৩) পোকা মাকড়ের কামড়ের কারণে চুলকানি\n(৪) মোশন সিকনেস বা ভ্রমণকালে বমি বমি ভাব।\n(৫) এলার্জি জনিত কারণে পার্শ্ব প্রতিক্রিয়া।",
-        dosage: "★ ৬ বছর থেকে ১২ বছর বয়স্কদের ক্ষেত্রেঃ অর্ধেক (½) বড়ি দিনে ৩ বার বা ৮ ঘন্টা পরপর।\n★ পূর্ণ বয়স্কদের ক্ষেত্রেঃ ১ টি বড়ি দিনে ৩ বার বা ৮ ঘন্টা পর পর।",
-        contra: "(১) জানা পার্শ্ব প্রতিক্রিয়া।\n(২) গ্লুকোমা বা চোখের উচ্চচাপ।",
-        sideEffects: "(১) তন্দ্রাচ্ছন্ন ঘুম ঘুম ভাব\n(২) দুর্বল লাগা\n(৩) মুখ ও গলা শুকিয়ে যাওয়া\n(৪) চোখে ঝাপসা দেখা।",
-        precaution: "২ মাসের কম বয়সী শিশুদের ঔষধটি দেওয়া যাবে না।",
-        note: "(১) ঘুম ঘুম ভাব হয় বিধায় যারা গাড়ি চালায় তাদের ক্ষেত্রে এই বিষয়ে সাবধান করে দেওয়া উচিত।\n(২) ৬ বছরের কম বয়সী শিশুদের ক্ষেত্রে সিরাপ ব্যবহার করা ভালো।"
+        name: "স্যালবিউটামল (Salbutamol 2mg/5mL সিরাপ / 4mg ট্যাবলেট)",
+        category: "সর্দি ও শ্বাসকষ্ট",
+        use: "বুকে বাঁশি বাজার শব্দ (wheezing) বা শ্বাসকষ্টে।",
+        dose: "বয়স ও ওজন অনুযায়ী নির্দিষ্ট মাত্রায় দিনে ৩ বার।",
+        note: "দ্রুত শ্বাস-প্রশ্বাস, বুক দেবে যাওয়া বা তীব্র শ্বাসকষ্ট (বিপদ চিহ্ন) থাকলে দ্রুত রেফার করুন।"
       },
       {
-        id: 7,
-        name: "ক্লোরফেনিরামিন সিরাপ",
-        sub: "Chlorpheniramine Syrup (2 mg / 5 ml) – 100 ml",
-        cat: "সিরাপ/সাসপেনশন",
-        keywords: "শিশু চুলকানি সর্দি কাশি অ্যালার্জি সিরাপ syrup cpm",
-        indications: "(১) চুলকানি\n(২) সাধারণ সর্দি কাশি\n(৩) পোকা মাকড়ের কামড়ের কারণে চুলকানি\n(৪) ভ্রমণকালে বমি বমি ভাব (মোশন সিকনেস)।\n(৫) এলার্জি জনিত কারণে পার্শ্ব প্রতিক্রিয়া।",
-        dosage: "★ ১ বছর থেকে ২ বছরঃ অর্ধেক (½) চা চামচ দিনে ২ থেকে ৩ বার বা ৮ থেকে ১২ ঘন্টা অন্তর।\n★ ২ বছর থেকে ৬ বছরঃ অর্ধেক (½) চা চামচ দিনে ৩ বার বা ৮ ঘন্টা অন্তর।\n★ ৬ বছর থেকে ১২ বছরঃ ১ চা চামচ দিনে ৩ বার বা ৮ ঘন্টা অন্তর।",
-        contra: "বিশেষ কোনো উল্লেখ নেই (অতিসংবেদনশীলতা থাকলে ব্যবহার করা যাবে না)।",
-        sideEffects: "(১) তন্দ্রাচ্ছন্ন ঘুম ঘুম ভাব\n(২) দুর্বল লাগা\n(৩) মুখ ও গলা শুকিয়ে যাওয়া\n(৪) চোখে ঝাপসা দেখা\n(৫) কোষ্ঠকাঠিন্য।",
-        precaution: "ঔষধটি খেয়ে ঝুঁকিপূর্ণ কাজ না করা ভালো।",
-        note: "পরিমাণে যেন বেশি না খাওয়া হয় সেদিকে নজর রাখতে হবে।"
+        name: "মাল্টিপল মাইক্রোনিউট্রিয়েন্ট সাপ্লিমেন্টস (MMS ট্যাবলেট)",
+        category: "মা ও শিশু পুষ্টি",
+        use: "গর্ভবতী মায়ের রক্তশূন্যতা প্রতিরোধ ও মা ও শিশুর সামগ্রিক পুষ্টি নিশ্চিতকরণ (১৫টি ভিটামিন ও মিনারেল)।",
+        dose: "প্রতিদিন ১টি করে ট্যাবলেট, ভরা পেটে (রাতে খাওয়ার পর হলে ভালো) পর্যাপ্ত পানি দিয়ে।",
+        note: "ক্যালসিয়াম ট্যাবলেটের সাথে কমপক্ষে ২ ঘণ্টার বিরতি দিন। MMS-এর সাথে আলাদা করে আয়রন-ফলিক এসিড (IFA) দেবেন না।"
       },
       {
-        id: 8,
-        name: "ক্লোরামফেনিকল চোখের ড্রপ",
-        sub: "Chloramphenicol Eye Drop 0.5%, – 10 ml",
-        cat: "বাহ্যিক/ড্রপ",
-        keywords: "চোখ ওঠা চোখ লাল ড্রপ কনজাংটিভাইটিস eye drop",
-        indications: "(১) চোখের প্রদাহ বা চোখ ওঠা বা কনজাংটিভাইটিস।\n(২) চোখ লাল হয়ে যাওয়া।",
-        dosage: "৩ ফোঁটা করে ২ থেকে ৪ ঘণ্টা পরপর প্রতিদিন ৫ থেকে ৬ বার চোখে ব্যবহার করতে হবে। ৭ দিনের বেশি ব্যবহার করা যাবে না।",
-        contra: "অতিসংবেদনশীলতা বা হাইপারসেনসিটিভিটি।",
-        sideEffects: "বিশেষ কোনো পার্শ্বপ্রতিক্রিয়া নেই।",
-        precaution: "যদি এই নির্দিষ্ট ঔষধটিতে এলার্জি থাকে তবে ব্যবহার করা যাবে না।",
-        note: "এটি শুধুমাত্র চোখে ব্যবহারের জন্য।"
+        name: "ক্যালসিয়াম কার্বনেট (Calcium 500mg ট্যাবলেট)",
+        category: "মা ও শিশু পুষ্টি",
+        use: "গর্ভবতী ও প্রসূতি মায়ের হাড়ের গঠন ও প্রি-একলাম্পশিয়া প্রতিরোধে সহায়তা।",
+        dose: "দৈনিক ১–২টি ট্যাবলেট খাবারের পর (যেমন দুপুরে)।",
+        note: "আয়রন বা MMS ট্যাবলেটের সাথে একই সময়ে খাবেন না—কমপক্ষে ২ ঘণ্টার বিরতি রাখুন।"
       },
       {
-        id: 9,
-        name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড বড়ি",
-        sub: "Ferrous Fumarate & Folic Acid Tablet, 200.4 mg (ফেরাস ফিউমারেট ২০০ মি.গ্রা. + ফলিক এসিড ০.৪ মি.গ্রা.)",
-        cat: "ট্যাবলেট",
-        keywords: "আয়রন গর্ভবতী রক্ত স্বল্পতা মুখ জিহ্বা ঘা iron folic",
-        indications: "(১) গর্ভকালীন\n(২) প্রসবোত্তর বা সন্তান দানকারী মা\n(৩) আয়রনের অভাবে রক্ত স্বল্পতা\n(৪) মুখ বা জিহ্বার ঘা দেখা দিলে।",
-        dosage: "★ ১ বছর থেকে ৪ বছর বয়স পর্যন্তঃ অর্ধেক (½) ট্যাবলেট দিনে ২ বার ১২ ঘন্টা পরপর।\n★ ৪ বছর থেকে ১২ বছর বয়স পর্যন্তঃ ১টি ট্যাবলেট দিনে ২ বার বা ১২ ঘন্টা পর পর।\n★ প্রাপ্ত বয়স্কদের ক্ষেত্রেঃ ১ টা ট্যাবলেট দিনে ৩ বার বা ৮ ঘন্টা পর পর। ঔষধটি ভরা পেটে খাওয়া ভালো।",
-        contra: "(১) কোষ্ঠকাঠিন্য (২) ডায়রিয়া।",
-        sideEffects: "(১) বমি বমি ভাব বা বমি\n(২) বুক জ্বালা\n(৩) ডায়রিয়া\n(৪) কোষ্ঠকাঠিন্য।",
-        precaution: "বিশেষ কোনো সাবধানতার প্রয়োজন নেই। ঔষধের পরিমাণ একটু কম বেশি হলে তেমন অসুবিধা হয় না। মল কালো হতে পারে, এটা স্বাভাবিক।",
-        note: "(১) রক্তে হিমোগ্লোবিনের পরিমাণ বাড়তে সাহায্য করে, এই জন্য ঔষধটি দীর্ঘদিন খাওয়া যায়।\n(২) মুখে বা জিহ্বায় ঘা হলে ভিটামিন বি-কমপ্লেক্স এর সাথে খাওয়া যেতে পারে।"
-      },
-      {
-        id: 10,
-        name: "জেনসন ভায়োলেট",
-        sub: "Gentian Violet 2% Topical Solution, 10 ml",
-        cat: "বাহ্যিক/ড্রপ",
-        keywords: "ছত্রাক ইনফেকশন আঁচড় কাটা মুখের ঘা ক্যানডিডিয়াসিস gentian violet",
-        indications: "(১) ত্বকে ছত্রাকের সংক্রমণ বা ইনফেকশন\n(২) আঁচড় বা কাটাছেঁড়া\n(৩) মুখগহ্বরে ছত্রাকের সংক্রমণ বা ইনফেকশন (ক্যানডিডিয়াসিস)।",
-        dosage: "★ মুখগহ্বরে ছত্রাকের সংক্রমণ (ক্যানডিডিয়াসিস) হলে ঔষধটি দিয়ে কুলকুচি করতে হবে – দিনে ৩ থেকে ৪ বার, ৫ দিন।\n★ অন্যান্য ক্ষেত্রে দিনে ২ থেকে ৩ বার (আক্রান্ত বা ক্ষতস্থানে) – ৫ দিন ব্যবহার করতে হবে।",
-        contra: "(১) চোখ।",
-        sideEffects: "তেমন কোন পার্শ্ব প্রতিক্রিয়া নেই, তবে নির্দিষ্ট ওষুধে এলার্জি হতে পারে।",
-        precaution: "কাপড়ে দাগ লেগে যেতে পারে। এজন্য সাবধান থাকা ভাল।",
-        note: "(১) শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।\n(২) ত্বকে ছত্রাকের সংক্রমণ সাধারণতঃ হাত বা পায়ের আঙ্গুলের মধ্যবর্তী স্থানে দেখা যায়, তবে শরীরের অন্যত্রও হতে পারে।"
-      },
-      {
-        id: 11,
-        name: "হাইয়োসিন বিউটাইল ব্রোমাইড বড়ি",
-        sub: "Hyoscine Butyl Bromide Tablet, 10 mg",
-        cat: "ট্যাবলেট",
-        keywords: "তলপেট ব্যথা মাসিক আলসার মূত্রনালী পিত্তশুল hyoscine",
-        indications: "(১) তলপেটে ব্যথা; যেমন মাসিকের সময় অস্বাভাবিক ব্যথা।\n(২) গ্যাস্ট্রিক / ডিওডেনাল আলসারের ব্যথা।\n(৩) মূত্রনালী ও মূত্রথলির ব্যথা।\n(৪) পিত্তশুল বা পিত্তাশয়ের ব্যথা।",
-        dosage: "১ টি থেকে ২ টি বড়ি দিনে ৩ বার বা ৮ ঘন্টা পর পর সেব্য। ব্যথা কম হলে প্রয়োজনে অর্ধেক বড়িও খাওয়া যেতে পারে। ব্যথা কমে গেলে খাবার দরকার নেই। খালি পেটে খাওয়া ভাল।",
-        contra: "(১) কোষ্ঠকাঠিন্য।\n(২) বয়স্ক পুরুষ যাদের প্রোস্টেট বেড়ে যাওয়ায় প্রস্রাব বেধে বেধে হয়।\n(৩) গ্লুকোমা বা চোখের উচ্চচাপ।",
-        sideEffects: "(১) বমি বমি ভাব (২) পেটে অস্বস্তি বোধ হওয়া (৩) কোষ্ঠকাঠিন্য (৪) মুখ শুকিয়ে যাওয়া (৫) চোখে ঝাপসা দেখা (৬) প্রস্রাব করতে বেশী সময় লাগে।",
-        precaution: "বিশেষ কোন সাবধানতার প্রয়োজন নেই।",
-        note: "এন্টিবায়োটিক ঔষধের মতো নিয়ম না মানলেও খুব একটা অসুবিধা হয় না। এটি শরীরের নরম মাংসপেশীর সংকোচনে বাধা সৃষ্টি করে ব্যথা কমতে সাহায্য করে।"
-      },
-      {
-        id: 12,
-        name: "নিওমাইসিন ও বেসিট্রাসিন ত্বকের মলম",
-        sub: "Neomycin & Bacitracin Skin Ointment, 10 gm",
-        cat: "বাহ্যিক/ড্রপ",
-        keywords: "পোড়া ক্ষত কাটা প্রদাহ মলম neomycin bacitracin ointment",
-        indications: "(১) আগুনে পোড়া বা বিদ্যুৎস্পৃষ্টতার কারণে সৃষ্ট ক্ষত\n(২) জীবাণু দ্বারা সৃষ্ট ক্ষত\n(৩) শরীরে কোথাও কেটে গেলে\n(৪) ত্বকের প্রদাহ।",
-        dosage: "দিনে ২ থেকে ৩ বার – ৫ থেকে ৭ দিন ক্ষত স্থানে ব্যবহার করতে হবে।",
-        contra: "(১) চোখ (২) মুখগহ্বর (৩) যোনিপথ।",
-        sideEffects: "এই নির্দিষ্ট ঔষধে এলার্জি যেমন ত্বকে র‍্যাশ বা ফুসকুড়ি, ত্বক লালচে হয়ে যাওয়া, চুলকানি।",
-        precaution: "এটি একটি এন্টিবায়োটিক ঔষধ, সুতরাং নিয়ম মত ব্যবহার করতে হবে।",
-        note: "শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।"
-      },
-      {
-        id: 13,
-        name: "ওআরএস – ওরাল রিহাইড্রেশন সল্ট",
-        sub: "ORS – Oral Rehydration Salt (খাবার স্যালাইন)",
-        cat: "অন্যান্য",
-        keywords: "ডায়রিয়া পাতলা পায়খানা বমি পানিস্বল্পতা স্যালাইন ors",
-        indications: "ডায়রিয়া বা পাতলা পায়খানা অথবা বমির কারণে শরীরে পানিস্বল্পতা।",
-        dosage: "এক প্যাকেট ওরাল স্যালাইন আধা লিটার নিরাপদ পানিতে গুলিয়ে নিতে হবে এবং প্রতিবার পাতলা পায়খানার পর যতটুকু সম্ভব ততটুকু খেতে দিতে হবে।\nব্যবহার সময়সীমা: তৈরিকৃত স্যালাইন ৮ ঘণ্টা পর্যন্ত পান করা যাবে।",
-        contra: "বিশেষ উল্লেখ নেই (উচ্চ রক্তচাপ ও ডায়াবেটিস রোগীর ক্ষেত্রে সতর্কতা)।",
-        sideEffects: "তেমন কোনো পার্শ্বপ্রতিক্রিয়া নেই।",
-        precaution: "(১) উচ্চ রক্তচাপ থাকলে সতর্কতা অবলম্বন করে স্যালাইন পান করতে হবে।\n(২) খেয়াল রাখতে হবে যেন প্রয়োজনীয় পাত্র, চামচ ইত্যাদি জীবাণুমুক্ত থাকে।\n(৩) স্যালাইন তৈরির পূর্বে হাত ভালো করে সাবান দিয়ে নিরাপদ পানিতে ধুয়ে নেওয়া আবশ্যক।\n(৪) মিশ্রণের অনুপাত যেন ঠিক থাকে সে ব্যাপারে সাবধান থাকা আবশ্যক।",
-        note: "চরম পানিস্বল্পতার লক্ষণ দেখা দিলে অবশ্যই রেফার করতে হবে। ডায়াবেটিস (বহুমূত্র) রোগ থাকলে রোগীকে রেফার করতে হবে।"
-      },
-      {
-        id: 14,
-        name: "প্যারাসিটামল বড়ি",
-        sub: "Paracetamol Tablet, 500 mg",
-        cat: "ট্যাবলেট",
-        keywords: "জ্বর ব্যথা মাথা কানে দাঁত বাত ঋতুস্রাব paracetamol fever pain",
-        indications: "(১) জ্বর\n(২) যেকোনো ধরনের স্বল্প থেকে মাঝারি ব্যথা। যেমন- মাথাব্যথা, কানে ব্যথা, শরীর ব্যথা, দাঁত ব্যথা, বাতের ব্যথা, ঋতুস্রাবের ব্যথা ইত্যাদি।",
-        dosage: "★ ১ বছর থেকে ৫ বছর বয়স পর্যন্তঃ ১টি বড়ির চার ভাগের এক ভাগ (¼) থেকে অর্ধেক (½) বড়ি ৬ ঘণ্টা পরপর দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর দিনে ৬ বার।\n★ ৫ বছর থেকে ১২ বছর বয়স পর্যন্তঃ অর্ধেক (½) থেকে ১টি বড়ি ৬ ঘণ্টা পরপর দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর দিনে ৬ বার।\n★ প্রাপ্ত বয়স্কদের জন্যঃ ১ টি বা ২ টি বড়ি ৬ ঘণ্টা পরপর দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর দিনে ৬ বার।",
-        contra: "(১) গর্ভাবস্থায় না খাওয়া ভালো।\n(২) কিডনি অকার্যকর হলে।\n(৩) লিভার বা যকৃৎ এর কোন রোগ হলে।",
-        sideEffects: "(১) বমি বমি ভাব বা বমি হওয়া।\n(২) ক্ষুধামন্দা।\n(৩) গলা বুক জ্বালা ও টক ঢেকুর ওঠা।\n(৪) পেপটিক আলসার থাকলে পেট ব্যথা সহ অন্যান্য লক্ষণ বেড়ে যাওয়া।",
-        precaution: "(১) খাওয়ার পরে অর্থাৎ ভরা পেটে খেতে হবে।\n(২) জ্বর ১০০ ডিগ্রী ফারেনহাইটের বেশি না হলে ঔষধ না খাওয়া ভালো।\n(৩) পেপটিক আলসার থাকলে সাথে এন্টাসিড বড়ি খেতে হবে।",
-        note: "এন্টিবায়োটিকের ক্ষেত্রে যেমন খুব নিয়ম মেনে চলতে হয় এক্ষেত্রে তেমনটি নয়; সমস্যা কমে গেলে এটির ডোজ কমানো যায় বা বন্ধ করে দেওয়া যায়।"
-      },
-      {
-        id: 15,
-        name: "প্যারাসিটামল সাসপেনশন",
-        sub: "Paracetamol Suspension (120 mg / 5 ml) 60 ml",
-        cat: "সিরাপ/সাসপেনশন",
-        keywords: "শিশু জ্বর ব্যথা মাথা কান দাঁত সিরাপ সাসপেনশন paracetamol",
-        indications: "(১) জ্বর\n(২) যেকোনো ধরনের স্বল্প থেকে মাঝারি ব্যথা। যেমন- মাথাব্যথা, কানে ব্যথা, শরীর ব্যথা, দাঁত ব্যথা ইত্যাদি।",
-        dosage: "শিশুর বয়স ১ বছরের কম হলে প্যারাসিটামল বড়ি না খাইয়ে সাসপেনশন খাওয়ানো উত্তম। খালি পেটে খাওয়ানো যাবে না।\n★ ৩ থেকে ৬ মাস বয়স পর্যন্তঃ আধা (½) চা-চামচ ৬ ঘন্টা পর পর বা দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর বা দিনে ৬ বার।\n★ ৬ মাস থেকে ১ বছর পর্যন্তঃ ১ চা-চামচ ৬ ঘন্টা পর পর বা দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর বা দিনে ৬ বার।\n★ ১ বছর থেকে ৬ বছর পর্যন্তঃ ২ চা-চামচ ৬ ঘন্টা পর পর বা দিনে ৪ বার। জ্বর বা ব্যথা বেশি হলে ৪ ঘণ্টা পরপর বা দিনে ৬ বার।",
-        contra: "(১) কিডনি অকার্যকর হলে।\n(২) লিভার বা যকৃৎ এর কোন রোগ হলে।",
-        sideEffects: "(১) খালি পেটে খাওয়ালে পেটে ব্যথা হতে পারে।",
-        precaution: "(১) খাওয়ার পরে অর্থাৎ ভরা পেটে খেতে হবে।\n(২) জ্বর ১০০ ডিগ্রী ফারেনহাইটের বেশি না হলে ঔষধ না খাওয়াই ভালো।",
-        note: "এন্টিবায়োটিকের ক্ষেত্রে যেমন খুব নিয়ম মেনে চলতে হয় এক্ষেত্রে তেমনটি নয়; সমস্যা কমে গেলে এটির ডোজ কমানো যায় বা বন্ধ করে দেওয়া যায়।"
-      },
-      {
-        id: 16,
-        name: "সালব্যুটামল বড়ি",
-        sub: "Salbutamol Tablet, 4 mg",
-        cat: "ট্যাবলেট",
-        keywords: "শ্বাসকষ্ট হাঁপানি অ্যাজমা নিউমোনিয়া ব্রংকিওলাইটিস salbutamol",
-        indications: "(১) শ্বাসকষ্ট বা হাঁপানি বা অ্যাজমা।\n(২) নিউমোনিয়া ও অন্যান্য ফুসফুসের প্রদাহ যেমন- ব্রংকিওলাইটিস।",
-        dosage: "★ ২ বছর থেকে ১২ বছর বয়স পর্যন্তঃ অর্ধেক (½) বড়ি ৮ ঘন্টা পর পর বা দিনে ৩ বার – ৫ দিন সেব্য।\n★ প্রাপ্তবয়স্ক রোগীর ক্ষেত্রেঃ ১ টি বড়ি ৮ ঘন্টা পর পর বা দিনে ৩ বার – ৫ দিন সেব্য।\n★ প্রয়োজন হলে ঔষধটি ৬ ঘন্টা পর পর বা দিনে ৪ বার খাওয়া যায়।",
-        contra: "(১) দ্রুত হৃদস্পন্দন (বুক ধড়ফড়ানি) (২) অস্থিরতা (৩) হাত পা কাঁপা (৪) হৃদরোগ।",
-        sideEffects: "(১) দ্রুত হৃদস্পন্দন (বুক ধড়ফড়ানি) (২) অস্থিরতা (৩) হাত পা কাঁপা (৪) মাথাধরা।",
-        precaution: "রোগীর শ্বাসকষ্ট বেশি হলে দ্রুত রেফার করে দিতে হবে।",
-        note: "শ্বাসকষ্ট নিশ্চিত না হওয়া পর্যন্ত ঔষধটি দিবেন না।"
-      },
-      {
-        id: 17,
-        name: "সালব্যুটামল সিরাপ",
-        sub: "Salbutamol Syrup (2 mg / 5 ml) – 100 ml",
-        cat: "সিরাপ/সাসপেনশন",
-        keywords: "শিশু শ্বাসকষ্ট হাঁপানি অ্যাজমা নিউমোনিয়া সিরাপ salbutamol",
-        indications: "(১) শ্বাসকষ্ট বা হাঁপানি বা অ্যাজমা।\n(২) নিউমোনিয়া এবং অন্যান্য ফুসফুসের প্রদাহ বা ইনফেকশন যেমন- ব্রংকিওলাইটিস।",
-        dosage: "★ ২ মাস থেকে ৬ মাস বয়স পর্যন্তঃ আধা (½) চা চামচ ৬ থেকে ৮ ঘন্টা পর পর বা দিনে ৩ বার – ৫ দিন সেব্য।\n★ ৬ মাস থেকে ১ বছর বয়স পর্যন্তঃ ১ চা চামচ ৬ থেকে ৮ ঘন্টা পর পর বা দিনে ৩ বার – ৫ দিন সেব্য।\n★ ১ বছর থেকে ৬ বছর বয়স পর্যন্তঃ ১ থেকে দেড় চা চামচ ৮ ঘন্টা পর পর বা দিনে ৩ বার – ৫ দিন সেব্য।",
-        contra: "(১) দ্রুত হৃদস্পন্দন (বুক ধড়ফড়ানি) (২) অস্থিরতা (৩) হাত পা কাঁপা।",
-        sideEffects: "(১) দ্রুত হৃদস্পন্দন (বুক ধড়ফড়ানি) (২) অস্থিরতা (৩) হাত পা কাঁপা।",
-        precaution: "রোগীর শ্বাসকষ্ট বেশি হলে দ্রুত রেফার করে দিতে হবে।",
-        note: "শ্বাসকষ্ট নিশ্চিত না হওয়া পর্যন্ত ঔষধটি দিবেন না।"
-      },
-      {
-        id: 18,
-        name: "ভিটামিন বি-কমপ্লেক্স বড়ি",
-        sub: "Vitamin-B-Complex Tablet (ভিটামিন বি-১: ৫ মি.গ্রা. + বি-২: ২ মি.গ্রা. + বি-৩: ২ মি.গ্রা. + বি-৬: ২ মি.গ্রা.)",
-        cat: "ট্যাবলেট",
-        keywords: "মুখে ঘা জিহ্বায় ঘা বেরি বেরি দুর্বলতা ভিটামিন vitamin b",
-        indications: "(১) মুখে ও জিহ্বায় ঘা বা ক্ষত।\n(২) ভিটামিন বি এর অভাবজনিত রোগ যেমন বেরি বেরি।\n(৩) গর্ভাবস্থায় বা দীর্ঘদিন এন্টিবায়োটিক গ্রহণ করা রোগী।\n(৪) শরীর দুর্বল লাগলে।",
-        dosage: "১ টি বড়ি ৮ ঘণ্টা অন্তর দিনে ৩ বার। খাবার পরে সেবন করা ভালো।",
-        contra: "(১) ডায়রিয়া।",
-        sideEffects: "তেমন কোন পার্শ্ব প্রতিক্রিয়া নেই।",
-        precaution: "তেমন কোন সাবধানতার দরকার নেই। খাওয়ার আগে বা পরে খাওয়া যায়, তবে খাওয়ার পরে সেবন করা ভালো।",
-        note: "প্রস্রাবের রং হলুদ হতে পারে। এতে ভয় পাবার কিছু নেই। ওষুধ খাওয়া বন্ধ করে দিলে এটি ঠিক হয়ে যায়।"
-      },
-      {
-        id: 19,
-        name: "জিংক ডিসপারসেবল বড়ি",
-        sub: "Zinc Dispersible Tablet, 20 mg",
-        cat: "ট্যাবলেট",
-        keywords: "জিংক ডায়রিয়া অরুচি চুল পড়া চামড়ার প্রদাহ শিশু zinc",
-        indications: "(১) অপর্যাপ্ত খাবার অথবা বদহজম থেকে শরীরে জিংক এর অভাব হলে।\n(২) শরীরের বৃদ্ধি ব্যাহত হলে (শিশু, কিশোর-কিশোরীরা ঠিকমতো বেড়ে না উঠলে)।\n(৩) অরুচি।\n(৪) চুল পড়া।\n(৫) চামড়ার প্রদাহ বা ইনফেকশন।\n(৬) ডায়রিয়া চলাকালীন এবং পরে।\n(৭) রোগ প্রতিরোধ ক্ষমতা কমে গেলে।",
-        dosage: "★ শিশু যাদের ওজন ১০ কেজির কমঃ ১ টি বড়ি প্রতিদিন ১ বার করে – ১০ দিন সেব্য।\n★ শিশু যাদের ওজন ১০ থেকে ৩০ কেজিঃ ১ টি বড়ি প্রতিদিন ১ থেকে ২ বার করে – ১০ দিন সেব্য।\n★ প্রাপ্তবয়স্ক এবং শিশু যাদের ওজন ৩০ কেজি বা তার বেশিঃ ১ টি বড়ি প্রতিদিন ১ থেকে ৩ বার করে – ১০ দিন সেব্য।",
-        contra: "(১) জিংকে অতি সংবেদনশীলতা।",
-        sideEffects: "(১) বমি বমি ভাব বা বমি (২) ক্ষুধামন্দা (৩) পাকস্থলীতে অস্বস্তি/ব্যথা (৪) মাথা ব্যথা।",
-        precaution: "জিংক বড়ি দীর্ঘদিন ব্যবহার করা যাবে না। খাবার পরে খাওয়া ভালো।",
-        note: "নিয়ম মেনে খেতে হবে।"
-      },
-      {
-        id: 20,
-        name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি.গ্রা.",
-        sub: "Pantoprazole Tablet, 20 mg",
-        cat: "ট্যাবলেট",
-        keywords: "গ্যাস্ট্রিক পেপটিক আলসার অ্যাসিড রিফ্লাক্স pantoprazole",
-        indications: "গ্যাস্ট্রিক, পেপটিক আলসার ও অ্যাসিড রিফ্লাক্স নিয়ন্ত্রণে।",
-        dosage: "সাধারণত দিনে ১টি ট্যাবলেট সকালে খাবারের ৩০–৬০ মিনিট আগে।\nখাওয়ার নিয়ম: ট্যাবলেটটি চিবানো বা ভাঙা যাবে না, আস্ত গিলে খেতে হবে।",
-        contra: "",
-        sideEffects: "",
-        precaution: "দীর্ঘদিন অপ্রয়োজনে সেবন করা উচিত নয়।",
-        note: ""
-      },
-      {
-        id: 21,
-        name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি.গ্রা.",
-        sub: "Amlodipine Tablet, 5 mg",
-        cat: "ট্যাবলেট",
-        keywords: "উচ্চ রক্তচাপ প্রেশার হাইপারটেনশন bp pressure amlodipine",
-        indications: "উচ্চ রক্তচাপ (Hypertension) নিয়ন্ত্রণে ব্যবহৃত হয়।",
-        dosage: "চিকিৎসকের পরামর্শ অনুযায়ী সাধারণত দিনে ১ বার ১টি ট্যাবলেট।\nখাওয়ার নিয়ম: প্রতিদিন একই সময়ে খাওয়া উত্তম (খাবারের আগে বা পরে)।",
-        contra: "",
-        sideEffects: "",
-        precaution: "হঠাৎ বন্ধ করবেন না; পায়ে পানি এলে বা অতিরিক্ত মাথা ঘুরলে রেফার করুন।",
-        note: ""
-      },
-      {
-        id: 22,
-        name: "মেটফরমিন ট্যাবলেট ৫০০ মি.গ্রা.",
-        sub: "Metformin Tablet, 500 mg",
-        cat: "ট্যাবলেট",
-        keywords: "ডায়াবেটিস সুগার শর্করা diabetes metformin",
-        indications: "টাইপ-২ ডায়াবেটিস (রক্তের শর্করা) নিয়ন্ত্রণে ব্যবহৃত হয়।",
-        dosage: "চিকিৎসকের পরামর্শ অনুযায়ী সাধারণত খাবারের সাথে দিনে ১–২ বার।\nখাওয়ার নিয়ম: পেটে গ্যাস বা অস্বস্তি কমাতে খাবারের সাথে বা ঠিক পরে খেতে হবে।",
-        contra: "",
-        sideEffects: "",
-        precaution: "কিডনির সমস্যা থাকলে বা চিকিৎসকের পরামর্শ ছাড়া শুরু করবেন না।",
-        note: ""
+        name: "পোভিডোন আয়োডিন / অ্যান্টিসেপটিক ও জেন্টল ক্রিম",
+        category: "চর্ম ও সাধারণ",
+        use: "সামান্য কাটা-ছেঁড়া, ক্ষত পরিষ্কার ও সংক্রমণ প্রতিরোধ।",
+        dose: "ক্ষতস্থান পরিষ্কার পানি দিয়ে ধুয়ে দিনে ২ বার হালকাভাবে লাগান।",
+        note: "গভীর ক্ষত, অতিরিক্ত রক্তক্ষরণ বা পুঁজ হলে দ্রুত স্বাস্থ্যকেন্দ্রে রেফার করুন।"
       }
     ];
 
-    let activeCat = "all";
-    const grid = document.getElementById("medGrid");
-    const searchInput = document.getElementById("searchInput");
-    const medSelect = document.getElementById("medSelect");
-    const resetBtn = document.getElementById("resetBtn");
+    let activeCategory = "all";
 
-    medicines.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = String(m.id);
-      opt.textContent = `${m.id}. ${m.name}`;
-      medSelect.appendChild(opt);
-    });
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMeds();
+    }
 
-    function render() {
-      const selectedId = medSelect.value;
-      const q = searchInput.value.trim().toLowerCase();
+    function renderMeds() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("medList");
+      container.innerHTML = "";
 
-      let filtered = medicines;
-      if (selectedId !== "all") {
-        filtered = medicines.filter(m => String(m.id) === selectedId);
-      } else {
-        filtered = medicines.filter(m => {
-          const matchCat = activeCat === "all" || m.cat === activeCat;
-          const matchText = !q ||
-            m.name.toLowerCase().includes(q) ||
-            m.sub.toLowerCase().includes(q) ||
-            m.indications.toLowerCase().includes(q) ||
-            m.keywords.toLowerCase().includes(q);
-          return matchCat && matchText;
-        });
-      }
+      const filtered = medicines.filter(m => {
+        const matchCat = activeCategory === "all" || m.category === activeCategory;
+        const matchQ =
+          m.name.toLowerCase().includes(q) ||
+          m.use.toLowerCase().includes(q) ||
+          m.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">কোনো ঔষধ পাওয়া যায়নি। অন্য নাম বা উপসর্গ লিখে খুঁজুন।</div>`;
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted);">কোনো ওষুধ খুঁজে পাওয়া যায়নি।</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(m => `
-        <div class="card">
-          <div class="card-top">
-            <div>
-              <h3 class="med-title">${m.id}. ${m.name}</h3>
-              <div class="med-subtitle">${m.sub}</div>
-            </div>
-            <span class="badge">${m.cat}</span>
+      filtered.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "med-item";
+        div.innerHTML = `
+          <div class="med-header">
+            <div class="med-name">${m.name}</div>
+            <span class="med-badge">${m.category}</span>
           </div>
-          <div class="section"><strong>যে উপসর্গে বা রোগে ব্যবহার করতে হবেঃ</strong>\n${m.indications}</div>
-          <div class="section"><strong>সেবন বিধি / ব্যবহারের নিয়মঃ</strong>\n${m.dosage}</div>
-          ${m.contra ? `<div class="box box-danger"><strong>যে ক্ষেত্রে ব্যবহার করা যাবে নাঃ</strong>\n${m.contra}</div>` : ""}
-          ${m.sideEffects ? `<div class="box box-warn"><strong>পার্শ্ব প্রতিক্রিয়াঃ</strong>\n${m.sideEffects}</div>` : ""}
-          ${m.precaution ? `<div class="box box-warn"><strong>সাবধানতা / সতর্কতাঃ</strong>\n${m.precaution}</div>` : ""}
-          ${m.note ? `<div class="box box-note"><strong>মন্তব্যঃ</strong>\n${m.note}</div>` : ""}
-        </div>
-      `).join("");
+          <div class="med-desc"><strong>ব্যবহার:</strong> ${m.use}</div>
+          <div class="med-desc"><strong>সেবনমাত্রা:</strong> ${m.dose}</div>
+          <div class="med-note"><strong>সতর্কতা ও পরামর্শ:</strong> ${m.note}</div>
+        `;
+        container.appendChild(div);
+      });
     }
 
-    medSelect.addEventListener("change", () => {
-      if (medSelect.value !== "all") {
-        searchInput.value = "";
-        activeCat = "all";
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        document.querySelector('.filter-btn[data-cat="all"]').classList.add("active");
-      }
-      render();
-    });
-
-    searchInput.addEventListener("input", () => {
-      if (medSelect.value !== "all") medSelect.value = "all";
-      render();
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        medSelect.value = "all";
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        render();
-      });
-    });
-
-    resetBtn.addEventListener("click", () => {
-      medSelect.value = "all";
-      searchInput.value = "";
-      activeCat = "all";
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      document.querySelector('.filter-btn[data-cat="all"]').classList.add("active");
-      render();
-    });
-
-    render();
+    renderMeds();
   </script>
 </body>
 </html>
